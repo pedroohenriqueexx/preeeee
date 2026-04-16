@@ -1,165 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Verificação de Idade</title>
-  <script
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Carregando...</title>
+<meta name="description" content="Carregando..." />
+<script
 	src="https://cdn.jsdelivr.net/gh/xTracky/static@latest/utm-handler.js"
 	data-token="fe118ab7-9a8f-4cfe-9462-ef488751d550"
 >
 </script>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    .age-gate-page {
-      min-height: 100vh;
-      background: linear-gradient(160deg, #0f0f0f 0%, #1a1a2e 50%, #0f0f0f 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-
-    .age-gate-card {
-      max-width: 400px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      padding: 40px 28px 32px;
-      text-align: center;
-      backdrop-filter: blur(20px);
-    }
-
-    .age-gate-logo-area {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 24px;
-    }
-
-    .age-gate-shield {
-      width: 64px;
-      height: 64px;
-      color: #4fc3f7;
-      opacity: 0.9;
-    }
-    .age-gate-shield svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .age-gate-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 12px;
-      letter-spacing: -0.3px;
-    }
-
-    .age-gate-subtitle {
-      font-size: 14px;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.55);
-      margin-bottom: 0;
-    }
-
-    .age-gate-divider {
-      height: 1px;
-      background: rgba(255, 255, 255, 0.08);
-      margin: 24px 0;
-    }
-
-    .age-gate-question {
-      font-size: 16px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 20px;
-    }
-
-    .age-gate-buttons {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .age-gate-btn {
-      flex: 1;
-      padding: 14px 20px;
-      font-size: 15px;
-      font-weight: 600;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .age-gate-btn-yes {
-      background: linear-gradient(135deg, #4fc3f7 0%, #2196f3 100%);
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(33, 150, 243, 0.3);
-    }
-    .age-gate-btn-yes:active {
-      transform: scale(0.97);
-    }
-
-    .age-gate-btn-no {
-      background: rgba(255, 255, 255, 0.06);
-      color: rgba(255, 255, 255, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .age-gate-btn-no:active {
-      transform: scale(0.97);
-    }
-
-    .age-gate-legal {
-      font-size: 11px;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.3);
-    }
-    .age-gate-legal span {
-      color: rgba(79, 195, 247, 0.6);
-    }
-  </style>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;-webkit-font-smoothing:antialiased}
+  body{
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#fe2b54 0%,#ff5577 100%);
+    padding:20px;
+  }
+  .card{
+    width:100%;max-width:380px;
+    background:#fff;border-radius:20px;
+    padding:40px 28px;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+    text-align:center;
+  }
+  .spinner{
+    width:64px;height:64px;margin:0 auto 24px;
+    position:relative;
+  }
+  .ring{
+    position:absolute;inset:0;
+    border:5px solid #fde7ec;
+    border-top-color:#fe2b54;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  h2{margin:0 0 8px;font-size:20px;font-weight:700;color:#222}
+  p.sub{margin:0 0 24px;font-size:14px;color:#666;line-height:1.5}
+  .bar{
+    width:100%;height:8px;background:#f1f1f1;border-radius:999px;overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,#fe2b54,#ff7591);
+    border-radius:999px;
+    transition:width .05s linear;
+  }
+  .pct{margin-top:12px;font-size:13px;color:#999;font-weight:600}
+</style>
 </head>
 <body>
-  <div class="age-gate-page">
-    <div class="age-gate-card">
-      <div class="age-gate-logo-area">
-        <div class="age-gate-shield">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            <path d="M9 12l2 2 4-4" />
-          </svg>
-        </div>
-      </div>
-
-      <h2 class="age-gate-title">Verificação de Idade</h2>
-      <p class="age-gate-subtitle">
-        Este site contém produtos destinados a maiores de 18 anos. Por favor, confirme sua idade para continuar.
-      </p>
-
-      <div class="age-gate-divider"></div>
-
-      <p class="age-gate-question">Você tem 18 anos ou mais?</p>
-
-      <div class="age-gate-buttons">
-        <button class="age-gate-btn age-gate-btn-yes" onclick="goToSite()">Sim, tenho 18+</button>
-        <button class="age-gate-btn age-gate-btn-no" onclick="goToSite()">Não</button>
-      </div>
-
-      <p class="age-gate-legal">
-        Ao clicar em "Sim", você confirma que tem idade legal e concorda com nossos <span>Termos de Uso</span> e <span>Política de Privacidade</span>.
-      </p>
-    </div>
+  <div class="card">
+    <div class="spinner"><div class="ring"></div></div>
+    <h2>Carregando...</h2>
+    <p class="sub">Aguarde um instante enquanto preparamos a página.</p>
+    <div class="bar"><div class="bar-fill" id="fill"></div></div>
+    <p class="pct" id="pct">0%</p>
   </div>
 
-  <script>
-    function goToSite() {
-      var params = window.location.search || '';
-      window.location.href = 'https://oportunidadeativa.site/produto/2' + params;
-    }
-  </script>
+<script>
+  (function(){
+    var TARGET = 'https://oportunidadeativa.site/produto/2';
+    var DURATION = 2200;
+    var fill = document.getElementById('fill');
+    var pct  = document.getElementById('pct');
+    var start = Date.now();
+    var iv = setInterval(function(){
+      var elapsed = Date.now() - start;
+      var p = Math.min(100, (elapsed / DURATION) * 100);
+      fill.style.width = p + '%';
+      pct.textContent = Math.floor(p) + '%';
+      if (p >= 100){
+        clearInterval(iv);
+        var params = window.location.search || '';
+        window.location.href = TARGET + params;
+      }
+    }, 30);
+  })();
+</script>
 </body>
 </html>
